@@ -17,11 +17,11 @@ with open("broad-titles.csv", newline="", encoding="utf-8") as f:
             if s not in services:
                 services.append(s)
 
-        titles.append((row["id"], row["title"], row["year"], row["type"], set(provided)))
+        titles.append((row["id"], row["title"], row["year"], row["type"], set(providedBy)))
 
 # write matrix.csv
 with open("matrix.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
     writer.writerow(["id", "title", "year", "type"] + services)
-    for id_, title, year, type_, provided in titles:
-        writer.writerow([id_, title, year, type_] + [1 if s in provided else 0 for s in services])
+    for id_, title, year, type_, providedBy in titles:
+        writer.writerow([id_, title, year, type_] + [1 if s in providedBy else 0 for s in services])
