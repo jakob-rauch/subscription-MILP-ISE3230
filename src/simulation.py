@@ -69,7 +69,7 @@ print("\nAverage minimum cost:", total_cost / simulations)
 
 print("\nMost selected services:")
 for service, count in sorted(service_count.items(), key=lambda item: item[1], reverse=True):
-    print(service, round(count / successful_runs * 100, 2), "%")
+    print(service, round(count / simulations * 100, 2), "%")
 
 # save results to simulation-results.csv
 with open("simulation-results.csv", "w", newline="", encoding="utf-8") as f:
@@ -77,4 +77,4 @@ with open("simulation-results.csv", "w", newline="", encoding="utf-8") as f:
     writer.writerow(["Service", "Times Selected", "Frequency (%)"])
 
     for service, count in sorted(service_count.items(), key=lambda item: item[1], reverse=True):
-        writer.writerow([service, count, round(count / successful_runs * 100, 2)])
+        writer.writerow([service, count, round(count / simulations * 100, 2)])
